@@ -25,6 +25,12 @@ public class ScreenCaptureTypeAdapter extends TypeAdapter<Media> {
             if (token.equals(JsonToken.NAME)) {
                 fieldName = reader.nextName();
             }
+            if ("string".equalsIgnoreCase(token.name()) && fieldName.equalsIgnoreCase("type")) {
+				token = reader.peek();
+                // sc.setType(reader.nextString());
+                // HACK: consume nextString until realulim fork pulls latest updates of extent
+                reader.nextString();
+			}
             if ("string".equalsIgnoreCase(token.name()) && fieldName.equalsIgnoreCase("path")) {
                 token = reader.peek();
                 sc.setPath(reader.nextString());
@@ -33,6 +39,10 @@ public class ScreenCaptureTypeAdapter extends TypeAdapter<Media> {
                 token = reader.peek();
                 sc.setResolvedPath(reader.nextString());
             }
+            if ("string".equalsIgnoreCase(token.name()) && fieldName.equalsIgnoreCase("title")) {
+				token = reader.peek();
+				sc.setTitle(reader.nextString());
+			}
             if ("string".equalsIgnoreCase(token.name()) && fieldName.equalsIgnoreCase("base64")) {
                 token = reader.peek();
                 sc.setBase64(reader.nextString());
