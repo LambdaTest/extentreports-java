@@ -64,11 +64,13 @@ public class RawEntityConverter {
                 extentTest.log(log.getTimestamp(), log.getStatus(), log.getDetails());
         }
 
-        // assign attributes
-        test.getAuthorSet().stream().map(NamedAttribute::getName).forEach(extentTest::assignAuthor);
-        test.getCategorySet().stream().map(NamedAttribute::getName).forEach(extentTest::assignCategory);
-        test.getDeviceSet().stream().map(NamedAttribute::getName).forEach(extentTest::assignDevice);
-
+        // assign attributes for 0 level 
+        if (test.getLevel() == 0) {
+            test.getAuthorSet().stream().map(x -> x.getName()).forEach(extentTest::assignAuthor);
+            test.getCategorySet().stream().map(x -> x.getName()).forEach(extentTest::assignCategory);
+            test.getDeviceSet().stream().map(x -> x.getName()).forEach(extentTest::assignDevice);
+        }
+        
         // handle nodes
         for (Test node : test.getChildren()) {
             ExtentTest extentNode;
